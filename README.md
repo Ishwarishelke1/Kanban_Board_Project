@@ -33,4 +33,4 @@ taskflow-kanban/
 Add JavaScript to create tasks, update task counts, change task status and persist tasks in local storage.
 
 ## Author
-Your Name
+Ishwari Shelke
