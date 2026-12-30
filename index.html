@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow is a clean and responsive Kanban task board.">
+  <title>TaskFlow | Kanban Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TaskFlow home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>task<span class="brand-accent">flow</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="today-label">YOUR WORKSPACE</span>
+        <span class="avatar" aria-label="Profile">A</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-section">
+        <div>
+          <p class="eyebrow">WORKSPACE / MY BOARD</p>
+          <h1>Make progress, <span>one task at a time.</span></h1>
+          <p class="subtitle">A clear view of what needs doing, what’s moving, and what’s done.</p>
+        </div>
+        <div class="date-chip"><span class="date-dot"></span> Project overview</div>
+      </section>
+
+      <section class="quick-stats" aria-label="Board summary">
+        <div class="stat-card">
+          <span class="stat-icon stat-purple">▦</span>
+          <div><p class="stat-label">TOTAL TASKS</p><p class="stat-value">6 <span>tasks</span></p></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon stat-orange">◷</span>
+          <div><p class="stat-label">IN PROGRESS</p><p class="stat-value">2 <span>active</span></p></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon stat-green">✓</span>
+          <div><p class="stat-label">COMPLETED</p><p class="stat-value">2 <span>finished</span></p></div>
+        </div>
+      </section>
+
+      <section class="board-section" aria-labelledby="board-heading">
+        <div class="board-heading">
+          <div>
+            <h2 id="board-heading">Project board</h2>
+            <p>Keep your priorities in sight.</p>
+          </div>
+          <span class="board-tag"><span></span> 6 tasks on board</span>
+        </div>
+
+        <form class="add-task-form" aria-label="Add a task (visual only)">
+          <label class="sr-only" for="task-input">Task title</label>
+          <span class="input-plus" aria-hidden="true">＋</span>
+          <input id="task-input" type="text" placeholder="What needs to get done?" autocomplete="off">
+          <label class="sr-only" for="task-priority">Task priority</label>
+          <select id="task-priority" name="priority">
+            <option value="medium">Medium priority</option>
+            <option value="high">High priority</option>
+            <option value="low">Low priority</option>
+          </select>
+          <button type="button" class="add-button">＋ <span>Add task</span></button>
+        </form>
+
+        <div class="kanban-board">
+          <section class="column" aria-labelledby="todo-heading">
+            <div class="column-header">
+              <div class="column-title-wrap"><span class="column-indicator todo-indicator"></span><h3 id="todo-heading">To Do</h3><span class="task-count">2</span></div>
+              <button class="more-button" type="button" aria-label="To Do options">···</button>
+            </div>
+            <div class="task-list">
+              <article class="task-card">
+                <div class="card-top"><span class="task-category">PLANNING</span><span class="card-menu">···</span></div>
+                <h4 class="task-title">Map out the project milestones</h4>
+                <p class="task-description">Break the project into smaller, achievable steps.</p>
+                <div class="card-footer"><span class="priority priority-high">● High</span><span class="due-date">◷ Jan 05</span></div>
+              </article>
+              <article class="task-card">
+                <div class="card-top"><span class="task-category">RESEARCH</span><span class="card-menu">···</span></div>
+                <h4 class="task-title">Collect design inspiration</h4>
+                <p class="task-description">Explore layouts, colours and useful UI patterns.</p>
+                <div class="card-footer"><span class="priority priority-low">● Low</span><span class="due-date">◷ Jan 07</span></div>
+              </article>
+            </div>
+            <div class="column-empty-hint">＋ Add another task</div>
+          </section>
+
+          <section class="column" aria-labelledby="progress-heading">
+            <div class="column-header">
+              <div class="column-title-wrap"><span class="column-indicator progress-indicator"></span><h3 id="progress-heading">In Progress</h3><span class="task-count">2</span></div>
+              <button class="more-button" type="button" aria-label="In Progress options">···</button>
+            </div>
+            <div class="task-list">
+              <article class="task-card">
+                <div class="card-top"><span class="task-category">DEVELOPMENT</span><span class="card-menu">···</span></div>
+                <h4 class="task-title">Build the dashboard layout</h4>
+                <p class="task-description">Create the main structure using HTML and CSS.</p>
+                <div class="card-footer"><span class="priority priority-high">● High</span><span class="due-date">◷ Jan 03</span></div>
+              </article>
+              <article class="task-card">
+                <div class="card-top"><span class="task-category">DESIGN</span><span class="card-menu">···</span></div>
+                <h4 class="task-title">Choose the colour palette</h4>
+                <p class="task-description">Keep the interface simple and easy to scan.</p>
+                <div class="card-footer"><span class="priority priority-medium">● Medium</span><span class="due-date">◷ Jan 04</span></div>
+              </article>
+            </div>
+            <div class="column-empty-hint">＋ Add another task</div>
+          </section>
+
+          <section class="column" aria-labelledby="done-heading">
+            <div class="column-header">
+              <div class="column-title-wrap"><span class="column-indicator done-indicator"></span><h3 id="done-heading">Done</h3><span class="task-count">2</span></div>
+              <button class="more-button" type="button" aria-label="Done options">···</button>
+            </div>
+            <div class="task-list">
+              <article class="task-card completed-card">
+                <div class="card-top"><span class="task-category">SETUP</span><span class="completed-mark">✓</span></div>
+                <h4 class="task-title">Create the project repository</h4>
+                <p class="task-description">Set up the folder structure and Git repository.</p>
+                <div class="card-footer"><span class="priority priority-medium">● Medium</span><span class="due-date">✓ Completed</span></div>
+              </article>
+              <article class="task-card completed-card">
+                <div class="card-top"><span class="task-category">PLANNING</span><span class="completed-mark">✓</span></div>
+                <h4 class="task-title">Write the project brief</h4>
+                <p class="task-description">Define the goal and the first set of features.</p>
+                <div class="card-footer"><span class="priority priority-low">● Low</span><span class="due-date">✓ Completed</span></div>
+              </article>
+            </div>
+            <div class="column-empty-hint">✓ Nice work — keep going!</div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer><span>© 2026 TaskFlow</span><span>Designed to help you focus. <b>✦</b></span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
